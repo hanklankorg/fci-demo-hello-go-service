@@ -8,8 +8,9 @@
 # publish stage, while the Containerfile compiles the service for each target
 # platform through Buildah's TARGETOS/TARGETARCH values.
 sign:
-  method: sigstore
-
+  method: kms
+  key: env://COSIGN_KEY
+  transparency: none
 artifacts:
   - name: my-service
     project-type: go

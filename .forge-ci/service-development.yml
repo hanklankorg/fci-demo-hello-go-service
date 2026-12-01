@@ -1,0 +1,20 @@
+sign:
+  method: sigstore
+artifacts:
+  - name: my-service
+    project-type: go
+    working-directory: .
+    config:
+      build-mode: container-first
+containers:
+  - name: my-service
+    from:
+      - my-service
+    container-file: Containerfile
+    context: .
+    target: runtime
+    platforms: linux/amd64
+    extract:
+      binary:
+        paths:
+          - /usr/local/bin/my-service
